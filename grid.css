@@ -1,0 +1,90 @@
+/* ==========================================================================
+   grid.css — LAYOUT LAYER: twelve-column CSS Grid
+   Tracks use minmax(0, 1fr) so long content can never blow a column out.
+   Single breakpoint: 48rem (768px). Justified from content: the service-card
+   copy (≈ 36ch lines) needs ≥ 18rem per card; two cards plus the grid gap
+   first fit side by side at 48rem, below that one column reads better.
+   ========================================================================== */
+
+.container {
+  inline-size: 100%;
+  max-inline-size: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+/* Mobile first: every child spans the full width until the breakpoint. */
+.grid > * { grid-column: auto / span 12; }
+
+/* Full-width helper that survives breakpoint classes */
+.col-12 { grid-column: auto / span 12; }
+
+/* Nested row: a grid item that is itself a 12-column grid. */
+.grid--nested { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gap); }
+.grid--nested > * { grid-column: auto / span 12; }
+
+@media (min-width: 48rem) {
+  .col-md-1  { grid-column: auto / span 1; }
+  .col-md-2  { grid-column: auto / span 2; }
+  .col-md-3  { grid-column: auto / span 3; }
+  .col-md-4  { grid-column: auto / span 4; }
+  .col-md-5  { grid-column: auto / span 5; }
+  .col-md-6  { grid-column: auto / span 6; }
+  .col-md-7  { grid-column: auto / span 7; }
+  .col-md-8  { grid-column: auto / span 8; }
+  .col-md-9  { grid-column: auto / span 9; }
+  .col-md-10 { grid-column: auto / span 10; }
+  .col-md-11 { grid-column: auto / span 11; }
+  .col-md-12 { grid-column: auto / span 12; }
+
+  /* Offsets: start the item on a later line (logical, so RTL works). */
+  .offset-md-1 { grid-column-start: 2; }
+  .offset-md-2 { grid-column-start: 3; }
+  .offset-md-3 { grid-column-start: 4; }
+
+  /* Span + offset combine: .col-md-6.offset-md-3 → columns 4–9. */
+}
+
+/* ==========================================================================
+   PAGE SHELL (layout layer): structural skeleton, tokens only, no variants.
+   Header, nav, bands, surface and footer are layout, not components: they
+   have no variants, sizes or states (see governance note).
+   ========================================================================== */
+.site-header, .site-footer {
+  background: var(--color-surface-inverse);
+  color: var(--color-text-inverse);
+  padding-block: var(--space-5);
+}
+.site-header a, .site-footer a { color: var(--color-text-inverse); }
+.site-header :focus-visible, .site-footer :focus-visible { outline-color: var(--color-focus-inverse); }
+.site-header__brand { font-size: var(--text-lg); font-weight: var(--weight-bold); text-decoration: none; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); list-style: none; margin: var(--space-3) 0 0; padding: 0; }
+.site-nav a[aria-current="page"] { font-weight: var(--weight-bold); text-decoration-thickness: 3px; text-decoration-color: var(--color-accent); }
+.site-footer { margin-block-start: var(--space-8); font-size: var(--text-sm); }
+.site-footer p { margin: 0; }
+
+.band { padding-block: var(--space-7); }
+.band--alt { background: var(--color-surface-alt); }
+.band__lead { font-size: var(--text-lg); color: var(--color-text-muted); max-inline-size: 40rem; }
+
+.surface {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+.band--alt .surface { background: var(--color-surface); }
+.surface > :last-child { margin-block-end: 0; }
+.surface__accent { border-block-start: 4px solid var(--color-accent); }
+
+/* Scroll wrapper: wide tables scroll inside themselves instead of widening
+   the page (keeps the 320px view free of horizontal page scroll). */
+.table-scroll { overflow-x: auto; max-inline-size: 100%; }
+.table-scroll > table { min-inline-size: 28rem; margin-block-end: 0; }
+.table-scroll:focus-visible { outline-offset: 0; }

@@ -1,0 +1,116 @@
+/* ==========================================================================
+   base.css — BASE LAYER (our own reboot)
+   Each rule carries a note: WHAT it replaces in the user-agent stylesheet
+   and WHY. Nothing here is copied; every rule answers a default we read.
+   ========================================================================== */
+
+/* UA: boxes are content-box, so width + padding + border overflow the parent.
+   WHY: one predictable sizing model; a 100%-wide control never overflows. */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+/* UA: the root font-size is 16px but browsers add text-size-adjust on phones,
+   inflating text unpredictably. WHY: stop landscape text inflation.      */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* UA: body has an 8px margin and serif Times, normal line-height (~1.15).
+   WHY: tokens own type and rhythm; zero margin lets layout own the edges. */
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: var(--leading-body);
+}
+
+/* UA: h1–h6 use em-based sizes (2em…0.67em) with 0.67em–0.83em margins and
+   bold weight, producing a scale of no particular ratio.
+   WHY: replace with our 1.25 modular scale and one margin rule.          */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0 0 var(--space-3);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+}
+h1 { font-size: clamp(var(--text-2xl), 1.2rem + 3.2vw, var(--text-3xl)); }
+h2 { font-size: var(--text-xl); }
+h3 { font-size: var(--text-lg); }
+h4, h5, h6 { font-size: var(--text-md); }
+
+/* UA: p, ul, ol, dl, figure, blockquote get 1em top/bottom (figure/blockquote
+   also 40px inline-start). ul/ol add 40px padding-inline-start.
+   WHY: a single bottom margin; no top margins so margins never collapse
+   into surprises; lists keep a modest indent for markers.                */
+p, ul, ol, dl, figure, blockquote, table, fieldset { margin: 0 0 var(--space-4); }
+ul, ol { padding-inline-start: var(--space-5); }
+
+/* UA: links are #0000EE blue (visited #551A8B) with underline.
+   WHY: token colour that passes AA; keep the underline (colour alone must not
+   be the only cue); visited uses the same colour to stay within the palette. */
+a { color: var(--color-link); text-decoration: underline; text-underline-offset: 0.15em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* UA: focus ring is an auto outline that varies per browser and is often
+   invisible on dark backgrounds.
+   WHY: one consistent, ≥3:1 ring that never relies on the browser default. */
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* UA: img/svg/video are inline with a baseline gap and natural width.
+   WHY: block-level, never wider than their container, keep aspect ratio.  */
+img, svg, video { display: block; max-inline-size: 100%; block-size: auto; }
+
+/* UA: form controls do not inherit font (13.33px system font) and use their
+   own colours. WHY: controls must match body type and tokens.            */
+button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
+
+/* UA: <button> uses native chrome and cursor: default.
+   WHY: components own button appearance; keep a pointer cue here only.    */
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* UA: <fieldset> has a 2px groove border, 0.35em/0.75em padding, and
+   min-inline-size: min-content (can overflow on phones).
+   WHY: remove chrome, let it shrink; <legend> remains the group's name.    */
+fieldset { border: 0; padding: 0; min-inline-size: 0; }
+legend { padding: 0; font-weight: var(--weight-bold); }
+
+/* UA: <table> has border-spacing: 2px and th is centred bold.
+   WHY: collapsed borders, start-aligned headers (works for LTR and RTL).   */
+table { border-collapse: collapse; inline-size: 100%; }
+th { text-align: start; }
+th, td { padding: var(--space-2) var(--space-3); border-block-end: 1px solid var(--color-border-subtle); }
+
+/* UA: <hr> has a 1px inset border with auto margins.
+   WHY: a quiet divider from the subtle border token.                      */
+hr { border: 0; border-block-start: 1px solid var(--color-border-subtle); margin-block: var(--space-5); }
+
+/* UA: [hidden] can be overridden by any display rule.
+   WHY: hidden must always win (no override hacks needed inside a layer: this
+   rule is more specific than a bare element selector).                    */
+[hidden]:not([hidden="until-found"]) { display: none; }
+
+/* UA: no motion preference is honoured.
+   WHY: respect reduced-motion for every transition defined by tokens.     */
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+}
+
+/* Skip link — not in the UA sheet at all.
+   WHY: first tab stop lets keyboard users bypass the header.              */
+.skip-link {
+  position: absolute;
+  inset-inline-start: var(--space-3);
+  inset-block-start: var(--space-3);
+  z-index: 10;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: var(--weight-bold);
+  transform: translateY(-200%);
+}
+.skip-link:focus { transform: translateY(0); }

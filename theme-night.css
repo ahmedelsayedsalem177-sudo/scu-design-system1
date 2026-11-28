@@ -1,0 +1,33 @@
+/* ==========================================================================
+   theme-night.css — SECOND SET OF TOKEN VALUES (theming demonstrated)
+   Activate with <html data-theme="night">. Changes the pages WITHOUT
+   touching a single component rule: only token values are redefined.
+   All pairs re-measured.
+   ========================================================================== */
+
+:root[data-theme="night"] {
+  --color-surface:       #0e1a2b;
+  --color-surface-alt:   #16263b;
+  --color-surface-inverse: #060e1a;
+
+  --color-text:          #e9eef5;  /* 14.99:1 on surface · 13.11:1 on surface-alt */
+  --color-text-muted:    #b4c0d0;  /* 9.48:1 on surface · 8.29:1 on surface-alt */
+  --color-text-inverse:  #e9eef5;  /* 16.59:1 on surface-inverse */
+  --color-link:          #8cc0f5;  /* 9.13:1 on surface · 7.98:1 on surface-alt */
+
+  --color-action:        #8cc0f5;
+  --color-on-action:     #0e1a2b;  /* 9.13:1 on action */
+  --color-action-hover:  #b3d6fa;  /* 11.58:1 with on-action */
+  --color-accent:        #f2b705;
+  --color-on-accent:     #16202c;  /* 9.04:1 on accent */
+
+  --color-danger:        #ff9a92;  /* 8.57:1 on surface · 7.49:1 on surface-alt */
+  --color-success:       #7fd69b;  /* 9.98:1 on surface */
+
+  --color-border:        #7f90a6;  /* 5.36:1 on surface */
+  --color-border-subtle: #2a3d56;
+  --color-focus:         #ffd24d;  /* 12.13:1 on surface */
+  --color-focus-inverse: #ffd24d;  /* 13.43:1 on surface-inverse */
+  --color-disabled-bg:   #1f3047;
+  --color-disabled-text: #9aa8bb;  /* 5.53:1 */
+}

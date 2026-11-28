@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design system documentation — SCU Student Services</title>
+  <link rel="stylesheet" href="system.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="site-header__brand" href="index.html">Suez Canal University · Student Services</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Services</a></li>
+          <li><a href="housing.html">Rooms</a></li>
+          <li><a href="reserve.html">Reserve a room</a></li>
+          <li><a href="docs.html" aria-current="page">Design system docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band">
+      <div class="container">
+        <h1>SCU Student Services design system</h1>
+        <p class="band__lead">Tokens, a reboot, a twelve-column grid, two components, four utilities. Two proof pages (<a href="index.html">Services</a>, <a href="housing.html">Housing</a>) are built only from these files.</p>
+        <p>Layer order, declared once in <code>system.css</code>: <code>tokens, base, layout, components, utilities</code>.</p>
+      </div>
+    </section>
+
+    <section class="band band--alt" aria-labelledby="tok-h">
+      <div class="container">
+        <h2 id="tok-h">1 · Token layer</h2>
+        <p>Tokens are named for their role. The palette direction (navy, teal-adjacent blue, sand gold) is an academic identity chosen for this exercise; the live SCU stylesheet could not be read, so swap values in <code>tokens.css</code> to match an official brand and nothing else changes.</p>
+        <div class="u-stack">
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<caption>Light theme: measured contrast of every colour pair</caption>
+<thead><tr><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Measured ratio</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><td><code>#16202c</code></td><td><code>#ffffff</code></td><td>16.44:1</td><td>AA pass</td></tr>
+<tr><td><code>#16202c</code></td><td><code>#f1f5f9</code></td><td>15.01:1</td><td>AA pass</td></tr>
+<tr><td><code>#435064</code></td><td><code>#ffffff</code></td><td>8.17:1</td><td>AA pass</td></tr>
+<tr><td><code>#435064</code></td><td><code>#f1f5f9</code></td><td>7.46:1</td><td>AA pass</td></tr>
+<tr><td><code>#ffffff</code></td><td><code>#0b3c6f</code></td><td>11.11:1</td><td>AA pass</td></tr>
+<tr><td><code>#0b5cad</code></td><td><code>#ffffff</code></td><td>6.67:1</td><td>AA pass</td></tr>
+<tr><td><code>#0b5cad</code></td><td><code>#f1f5f9</code></td><td>6.09:1</td><td>AA pass</td></tr>
+<tr><td><code>#ffffff</code></td><td><code>#082b52</code></td><td>14.21:1</td><td>AA pass</td></tr>
+<tr><td><code>#16202c</code></td><td><code>#f2b705</code></td><td>9.04:1</td><td>AA pass</td></tr>
+<tr><td><code>#b3261e</code></td><td><code>#ffffff</code></td><td>6.54:1</td><td>AA pass</td></tr>
+<tr><td><code>#b3261e</code></td><td><code>#f1f5f9</code></td><td>5.97:1</td><td>AA pass</td></tr>
+<tr><td><code>#1b6b38</code></td><td><code>#ffffff</code></td><td>6.55:1</td><td>AA pass</td></tr>
+<tr><td><code>#7a8799</code></td><td><code>#ffffff</code></td><td>3.65:1</td><td>AA pass (UI/large, 3:1)</td></tr>
+<tr><td><code>#0a66d1</code></td><td><code>#ffffff</code></td><td>5.48:1</td><td>AA pass</td></tr>
+<tr><td><code>#ffd24d</code></td><td><code>#0b3c6f</code></td><td>7.71:1</td><td>AA pass</td></tr>
+<tr><td><code>#5b6676</code></td><td><code>#e4e9f0</code></td><td>4.77:1</td><td>AA pass</td></tr>
+</tbody></table></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<caption>Night theme (theme-night.css): the same roles, re-measured</caption>
+<thead><tr><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Measured ratio</th><th scope="col">Verdict</th></tr></thead>
+<tbody>
+<tr><td><code>#e9eef5</code></td><td><code>#0e1a2b</code></td><td>14.99:1</td><td>AA pass</td></tr>
+<tr><td><code>#e9eef5</code></td><td><code>#16263b</code></td><td>13.11:1</td><td>AA pass</td></tr>
+<tr><td><code>#b4c0d0</code></td><td><code>#0e1a2b</code></td><td>9.48:1</td><td>AA pass</td></tr>
+<tr><td><code>#b4c0d0</code></td><td><code>#16263b</code></td><td>8.29:1</td><td>AA pass</td></tr>
+<tr><td><code>#e9eef5</code></td><td><code>#060e1a</code></td><td>16.59:1</td><td>AA pass</td></tr>
+<tr><td><code>#8cc0f5</code></td><td><code>#0e1a2b</code></td><td>9.13:1</td><td>AA pass</td></tr>
+<tr><td><code>#8cc0f5</code></td><td><code>#16263b</code></td><td>7.98:1</td><td>AA pass</td></tr>
+<tr><td><code>#0e1a2b</code></td><td><code>#8cc0f5</code></td><td>9.13:1</td><td>AA pass</td></tr>
+<tr><td><code>#0e1a2b</code></td><td><code>#b3d6fa</code></td><td>11.58:1</td><td>AA pass</td></tr>
+<tr><td><code>#16202c</code></td><td><code>#f2b705</code></td><td>9.04:1</td><td>AA pass</td></tr>
+<tr><td><code>#ff9a92</code></td><td><code>#0e1a2b</code></td><td>8.57:1</td><td>AA pass</td></tr>
+<tr><td><code>#ff9a92</code></td><td><code>#16263b</code></td><td>7.49:1</td><td>AA pass</td></tr>
+<tr><td><code>#7fd69b</code></td><td><code>#0e1a2b</code></td><td>9.98:1</td><td>AA pass</td></tr>
+<tr><td><code>#7f90a6</code></td><td><code>#0e1a2b</code></td><td>5.36:1</td><td>AA pass</td></tr>
+<tr><td><code>#ffd24d</code></td><td><code>#0e1a2b</code></td><td>12.13:1</td><td>AA pass</td></tr>
+<tr><td><code>#ffd24d</code></td><td><code>#060e1a</code></td><td>13.43:1</td><td>AA pass</td></tr>
+<tr><td><code>#9aa8bb</code></td><td><code>#1f3047</code></td><td>5.53:1</td><td>AA pass</td></tr>
+</tbody></table></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+            <caption>Type scale: base 1rem, ratio 1.25 (major third)</caption>
+            <thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Derivation</th></tr></thead>
+            <tbody><tr><td><code>--text-sm</code></td><td>0.8rem</td><td>base ÷ 1.25</td></tr><tr><td><code>--text-md</code></td><td>1rem</td><td>base</td></tr><tr><td><code>--text-lg</code></td><td>1.25rem</td><td>base × 1.25</td></tr><tr><td><code>--text-xl</code></td><td>1.563rem</td><td>base × 1.25²</td></tr><tr><td><code>--text-2xl</code></td><td>1.953rem</td><td>base × 1.25³</td></tr><tr><td><code>--text-3xl</code></td><td>2.441rem</td><td>base × 1.25⁴</td></tr></tbody>
+          </table></div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+            <caption>Spacing scale (4px base)</caption>
+            <thead><tr><th scope="col">Token</th><th scope="col">rem</th><th scope="col">px</th></tr></thead>
+            <tbody><tr><td><code>--space-1</code></td><td>0.25rem</td><td>4px</td></tr><tr><td><code>--space-2</code></td><td>0.5rem</td><td>8px</td></tr><tr><td><code>--space-3</code></td><td>0.75rem</td><td>12px</td></tr><tr><td><code>--space-4</code></td><td>1rem</td><td>16px</td></tr><tr><td><code>--space-5</code></td><td>1.5rem</td><td>24px</td></tr><tr><td><code>--space-6</code></td><td>2rem</td><td>32px</td></tr><tr><td><code>--space-7</code></td><td>3rem</td><td>48px</td></tr><tr><td><code>--space-8</code></td><td>4rem</td><td>64px</td></tr></tbody>
+          </table></div>
+          <p>Also defined: radius (<code>--radius-sm/md/pill</code>) and duration (<code>--duration-fast/base/slow</code>, 120/200/360 ms, zeroed under reduced motion).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="base-h">
+      <div class="container">
+        <h2 id="base-h">2 · Base layer (reboot)</h2>
+        <p><code>base.css</code> annotates every rule with what it replaces in the user-agent stylesheet and why. Summary of the defaults replaced:</p>
+        <ul>
+          <li><strong>Box model:</strong> content-box becomes border-box.</li>
+          <li><strong>body:</strong> 8px margin and Times replaced by token type and zero margin.</li>
+          <li><strong>Headings:</strong> em-based sizes and margins replaced by the 1.25 scale; <code>h1</code> uses <code>clamp()</code>.</li>
+          <li><strong>Links:</strong> #0000EE replaced by <code>--color-link</code>; underline kept.</li>
+          <li><strong>Focus:</strong> browser auto outline replaced by a 3px token ring.</li>
+          <li><strong>Forms:</strong> font and colour inheritance, fieldset chrome removed.</li>
+          <li><strong>Tables, hr, images, hidden, reduced motion:</strong> each noted in the file.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band--alt" aria-labelledby="grid-h">
+      <div class="container">
+        <h2 id="grid-h">3 · Grid</h2>
+        <p>Twelve columns, <code>repeat(12, minmax(0, 1fr))</code>. Classes <code>.col-md-1</code> to <code>.col-md-12</code> and <code>.offset-md-1</code> to <code>.offset-md-3</code> apply at one breakpoint, <code>48rem</code>, justified from content: two service cards of about 18rem plus a gap first fit side by side there. Below it everything spans all twelve columns. The Services page uses a centred offset call to action (<code>.col-md-6.offset-md-3</code>) and a nested row (<code>.grid--nested</code> inside <code>.col-md-8</code>).</p>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="comp-h">
+      <div class="container">
+        <h2 id="comp-h">4 · Component specification sheets</h2>
+        <div class="grid">
+          <article class="surface surface__accent col-md-6" aria-labelledby="btn-h">
+            <h3 id="btn-h">Button <code>.btn</code></h3>
+            <h4>Required markup</h4>
+            <p><code>&lt;button class="btn" type="…"&gt;Label&lt;/button&gt;</code> or <code>&lt;a class="btn" href&gt;</code> for navigation.</p>
+            <h4>Variants</h4>
+            <p>Default (filled action), <code>.btn--secondary</code> (outline), <code>.btn--accent</code> (gold, for a single highlight per view).</p>
+            <h4>Sizes</h4>
+            <p><code>.btn--sm</code>, default, <code>.btn--lg</code>. Minimum height 2.75rem keeps a 44px target.</p>
+            <h4>States (from the DOM)</h4>
+            <p><code>:hover</code>, <code>:focus-visible</code>, <code>:disabled</code> and <code>[aria-disabled="true"]</code>, <code>[aria-pressed="true"]</code>, <code>[aria-busy="true"]</code>.</p>
+            <h4>Tokens</h4>
+            <p><code>--color-action</code>, <code>--color-on-action</code>, <code>--color-action-hover</code>, <code>--color-accent</code>, <code>--color-on-accent</code>, <code>--color-link</code>, <code>--color-disabled-*</code>, <code>--space-*</code>, <code>--radius-md</code>, <code>--duration-base</code>.</p>
+            <h4>Do not</h4>
+            <ul>
+              <li>Do not use <code>.btn--accent</code> more than once per view.</li>
+              <li>Do not style a button from a page stylesheet.</li>
+              <li>Do not fake a disabled look with a class; use the attribute.</li>
+              <li>Do not use a button where a link is correct (navigation).</li>
+            </ul>
+            <p>
+              <button class="btn btn--sm" type="button">Small</button>
+              <button class="btn btn--secondary" type="button">Secondary</button>
+              <button class="btn btn--accent" type="button">Accent</button>
+              <button class="btn" type="button" disabled>Disabled</button>
+              <button class="btn" type="button" aria-pressed="true">Pressed</button>
+            </p>
+          </article>
+
+          <article class="surface surface__accent col-md-6" aria-labelledby="field-h">
+            <h3 id="field-h">Form field <code>.field</code></h3>
+            <h4>Required markup</h4>
+            <p><code>.field</code> containing <code>label.field__label[for]</code>, a control with <code>.field__control</code> and a matching <code>id</code>, and optional <code>p.field__hint</code> linked by <code>aria-describedby</code>.</p>
+            <h4>Variants</h4>
+            <p>Default (outlined), <code>.field--filled</code>, <code>.field--inline</code> (label beside control from 48rem).</p>
+            <h4>Sizes</h4>
+            <p><code>.field--sm</code>, default, <code>.field--lg</code>.</p>
+            <h4>States (from the DOM)</h4>
+            <p><code>:disabled</code>, <code>:checked</code>, <code>:required</code>, <code>[aria-invalid="true"]</code>, <code>:user-invalid</code>, <code>:focus-visible</code>.</p>
+            <h4>Tokens</h4>
+            <p><code>--color-border</code>, <code>--color-surface</code>, <code>--color-surface-alt</code>, <code>--color-danger</code>, <code>--color-focus</code>, <code>--color-text-muted</code>, <code>--space-*</code>, <code>--radius-sm</code>.</p>
+            <h4>Do not</h4>
+            <ul>
+              <li>Do not replace the label with a placeholder.</li>
+              <li>Do not signal an error by colour alone; add error text.</li>
+              <li>Do not use <code>--color-border-subtle</code> for control edges (fails 3:1).</li>
+              <li>Do not nest a control inside the label to skip <code>for</code>/<code>id</code>.</li>
+            </ul>
+            <div class="field field--filled field--sm">
+              <label class="field__label" for="demo-a">Small, filled</label>
+              <input class="field__control" id="demo-a" type="text" value="Sample">
+            </div>
+            <div class="field">
+              <label class="field__label" for="demo-b">Invalid state</label>
+              <input class="field__control" id="demo-b" type="text" value="12ab" aria-invalid="true" aria-describedby="demo-b-e">
+              <p class="field__hint" id="demo-b-e">Error: use digits only.</p>
+            </div>
+          </article>
+        </div>
+        <h3 class="u-mt-5">Utilities (four, from the spacing scale)</h3>
+        <p><code>.u-mt-5</code> and <code>.u-mb-5</code> (margin-block, <code>--space-5</code>), <code>.u-p-4</code> (padding, <code>--space-4</code>), <code>.u-stack</code> (vertical rhythm, <code>--space-4</code>).</p>
+      </div>
+    </section>
+
+    <section class="band band--alt" aria-labelledby="gov-h">
+      <div class="container">
+        <h2 id="gov-h">5 · Governance note</h2>
+        <div class="grid">
+          <div class="col-md-8 u-stack">
+            <p><strong>Adding a token.</strong> Open an issue naming the role (never the colour), the pair it must satisfy, and the existing token it cannot reuse. If approved: add it to <code>tokens.css</code> with its measured ratio in a comment, add the night value in <code>theme-night.css</code>, re-measure, and update the tables on this page. A token with no consumer after two releases is removed.</p>
+            <p><strong>Adding a component.</strong> It must have at least two variants, one size axis, and states read from the DOM. If it has none of these it is layout, and belongs in <code>grid.css</code> (the page shell). Write its specification sheet before its CSS.</p>
+            <p><strong>Retiring a component.</strong> Mark it deprecated in its sheet, search all pages for its class, replace usage, keep it one release, then delete its rules and sheet. Pages never carry their own component rules; a gap is fixed in the system or not at all. Any use of a forced-priority flag is a defect; the layer order is the only override mechanism.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="rep-h">
+      <div class="container">
+        <h2 id="rep-h">6 · Proof report: temptations to add a rule outside the system</h2>
+        <p>Both pages carry no <code>style</code> attribute, no page stylesheet, and link only <code>system.css</code>. Pages were checked at 320, 768 and 1,400 pixels. Every temptation I recorded:</p>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table>
+          <caption>Temptations and what I did instead</caption>
+          <thead><tr><th scope="col">Temptation</th><th scope="col">What I did</th></tr></thead>
+          <tbody>
+            <tr><td>Dark header, nav and footer needed styling and no component fits.</td><td><strong>Conceded, with reason:</strong> added a page-shell section to the layout layer (<code>grid.css</code>), tokens only. It is a system change, not a page rule, and it is documented as layout.</td></tr>
+            <tr><td>I first wrote a <code>.card</code> component in the components layer.</td><td>It had no variants, sizes or states, so by my own governance rule it is not a component. Moved it to the layout layer as <code>.surface</code>.</td></tr>
+            <tr><td>Centre the call-to-action panel with <code>margin: auto</code>.</td><td>Used the existing <code>.col-md-6.offset-md-3</code>.</td></tr>
+            <tr><td>Space buttons apart with a margin.</td><td>Left them as inline elements separated by whitespace; no rule needed.</td></tr>
+            <tr><td>Grey out the office-assigned Application ID field.</td><td>Used the <code>disabled</code> attribute, which the field component already styles.</td></tr>
+            <tr><td>Nested dorm columns did not stack on phones.</td><td>Found a system bug in the nested row, fixed it once in <code>grid.css</code> instead of patching the page.</td></tr>
+            <tr><td>Space between hero text and its buttons.</td><td>Used the <code>.u-mt-5</code> utility.</td></tr>
+          </tbody>
+        </table></div>
+        <p class="u-mt-5"><strong>Theming:</strong> setting <code>data-theme="night"</code> on <code>&lt;html&gt;</code> swaps the whole palette using <code>theme-night.css</code>. No component rule is touched.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Student design-system exercise. Not an official SCU site.</p>
+    </div>
+  </footer>
+</body>
+</html>

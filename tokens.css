@@ -1,0 +1,81 @@
+/* ==========================================================================
+   tokens.css — SCU Student Services design system · TOKEN LAYER
+   Every value is named for its ROLE, not its appearance.
+   Contrast ratios are MEASURED (WCAG 2.x relative luminance), see the
+   generator note in docs.html. AA = 4.5:1 text, 3:1 large text / UI.
+   Palette direction: deep academic navy + Suez-canal teal + sand gold.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: surfaces ------------------------------------------------- */
+  --color-surface:       #ffffff;  /* page background */
+  --color-surface-alt:   #f1f5f9;  /* bands, cards, table stripes */
+  --color-surface-inverse: #0b3c6f; /* header & footer background */
+
+  /* ---- Colour: text (pair → surface) ------------------------------------ */
+  --color-text:          #16202c;  /* 16.44:1 on surface · 15.01:1 on surface-alt */
+  --color-text-muted:    #435064;  /* 8.17:1 on surface · 7.46:1 on surface-alt */
+  --color-text-inverse:  #ffffff;  /* 11.11:1 on surface-inverse */
+  --color-link:          #0b5cad;  /* 6.67:1 on surface · 6.09:1 on surface-alt */
+
+  /* ---- Colour: interactive brand ---------------------------------------- */
+  --color-action:        #0b3c6f;  /* primary action background */
+  --color-on-action:     #ffffff;  /* 11.11:1 on action */
+  --color-action-hover:  #082b52;  /* 14.21:1 with on-action */
+  --color-accent:        #f2b705;  /* highlight background (never text) */
+  --color-on-accent:     #16202c;  /* 9.04:1 on accent */
+
+  /* ---- Colour: feedback ------------------------------------------------- */
+  --color-danger:        #b3261e;  /* 6.54:1 on surface · 5.97:1 on surface-alt */
+  --color-success:       #1b6b38;  /* 6.55:1 on surface */
+
+  /* ---- Colour: lines & focus (non-text, need 3:1) ----------------------- */
+  --color-border:        #7a8799;  /* 3.65:1 on surface (UI boundary ≥ 3:1) */
+  --color-border-subtle: #d3dbe5;  /* decorative dividers only, not for control edges */
+  --color-focus:         #0a66d1;  /* 5.48:1 on surface (on inverse surfaces use focus-inverse) */
+  --color-focus-inverse: #ffd24d;  /* 7.71:1 on surface-inverse */
+  --color-disabled-bg:   #e4e9f0;
+  --color-disabled-text: #5b6676;  /* 4.77:1 (disabled is exempt, kept readable anyway) */
+
+  /* ---- Type ------------------------------------------------------------- */
+  --font-sans: "Segoe UI", "Noto Sans", "Noto Sans Arabic", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Scale: base 1rem, ratio 1.25 (major third) */
+  --text-sm:  0.8rem;      /* 1 ÷ 1.25 */
+  --text-md:  1rem;        /* base */
+  --text-lg:  1.25rem;     /* base × 1.25 */
+  --text-xl:  1.563rem;    /* base × 1.25² */
+  --text-2xl: 1.953rem;    /* base × 1.25³ */
+  --text-3xl: 2.441rem;    /* base × 1.25⁴ */
+  --leading-tight: 1.2;
+  --leading-body:  1.6;
+  --weight-regular: 400;
+  --weight-bold:    700;
+
+  /* ---- Spacing: 4px base, 8-step scale ---------------------------------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* ---- Radius ----------------------------------------------------------- */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-pill: 999px;
+
+  /* ---- Duration & easing ------------------------------------------------ */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- Layout ----------------------------------------------------------- */
+  --container-max: 72rem;
+  --grid-gap: var(--space-4);
+  --focus-ring-width: 3px;
+}

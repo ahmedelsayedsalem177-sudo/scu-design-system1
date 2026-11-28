@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rooms — SCU Student Housing</title>
+  <meta name="description" content="Browse student dormitory room types at Suez Canal University and reserve one.">
+  <link rel="stylesheet" href="system.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-header__brand" href="index.html">Suez Canal University · Student Services</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Services</a></li>
+          <li><a href="housing.html" aria-current="page">Rooms</a></li>
+          <li><a href="reserve.html">Reserve a room</a></li>
+          <li><a href="docs.html">Design system docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band">
+      <div class="container">
+        <h1>Find your room</h1>
+        <p class="band__lead">Two dormitory sides on the ring road in Ismailia, one reservation form. Choose a room type, then reserve it online.</p>
+        <p class="u-mt-5">
+          <a class="btn btn--lg" href="reserve.html">Reserve a room</a>
+          <a class="btn btn--secondary btn--lg" href="#how">How reservation works</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="band band--alt" aria-labelledby="types-h">
+      <div class="container">
+        <h2 id="types-h">Room types</h2>
+        <div class="grid">
+          <article class="surface surface__accent col-md-4">
+            <h3>Standard room</h3>
+            <p>Shared room with a desk and storage for each resident. Available on both the male and female sides.</p>
+            <p><a class="btn btn--secondary btn--sm" href="reserve.html">Reserve standard</a></p>
+          </article>
+          <article class="surface surface__accent col-md-4">
+            <h3>Luxury accommodation</h3>
+            <p>Offered to international students on request. Tick the international option on the reservation form.</p>
+            <p><a class="btn btn--secondary btn--sm" href="reserve.html">Request luxury</a></p>
+          </article>
+          <article class="surface surface__accent col-md-4">
+            <h3>Accessible room</h3>
+            <p>Ground-floor placement for students who need step-free access. You only tell us that you need it, never why.</p>
+            <p><a class="btn btn--secondary btn--sm" href="reserve.html">Reserve accessible</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="sides-h">
+      <div class="container">
+        <h2 id="sides-h">The two dormitory sides</h2>
+        <div class="grid">
+          <div class="col-md-8">
+            <div class="table-scroll" role="region" aria-labelledby="sides-cap" tabindex="0">
+              <table>
+                <caption id="sides-cap">Dormitory sides at a glance</caption>
+                <thead>
+                  <tr><th scope="col">Side</th><th scope="col">Rooms</th><th scope="col">Capacity</th><th scope="col">Luxury option</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">Male students</th><td>240</td><td>1,600</td><td>International students</td></tr>
+                  <tr><th scope="row">Female students</th><td>257</td><td>1,700</td><td>International students</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <aside class="surface surface__accent col-md-4" aria-labelledby="note-h">
+            <h2 id="note-h">Good to know</h2>
+            <ul>
+              <li>Both sides are on the ring road in Ismailia.</li>
+              <li>A reservation is a request. The housing office confirms your room by email.</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band--alt" id="how" aria-labelledby="how-h">
+      <div class="container">
+        <h2 id="how-h">How reservation works</h2>
+        <div class="grid">
+          <ol class="col-md-8 u-stack">
+            <li><strong>Fill in the form.</strong> Name, student number and university email, plus your side and room type.</li>
+            <li><strong>We check your enrolment.</strong> The student number is matched to your record and then not used again.</li>
+            <li><strong>You get an email.</strong> It confirms your room or tells you what is missing.</li>
+          </ol>
+          <div class="surface col-md-4">
+            <h3>Ready?</h3>
+            <p>The form takes about two minutes.</p>
+            <p><a class="btn btn--accent" href="reserve.html">Start reservation</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Content summarised from the SCU Student Services page. Student design-system exercise, not an official SCU site.</p>
+    </div>
+  </footer>
+</body>
+</html>

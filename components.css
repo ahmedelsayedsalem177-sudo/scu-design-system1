@@ -1,0 +1,120 @@
+/* ==========================================================================
+   components.css — COMPONENTS LAYER
+   Two components: .btn (Button) and .field (Form field).
+   Each has 2 variants, 1 size axis, and states read from the DOM
+   (:disabled, :checked, :invalid, [aria-*]) — never from extra classes.
+   ========================================================================== */
+
+/* ------------------------------ BUTTON ---------------------------------- */
+.btn {
+  --btn-bg: var(--color-action);
+  --btn-fg: var(--color-on-action);
+  --btn-bg-hover: var(--color-action-hover);
+  --btn-pad-block: var(--space-3);
+  --btn-pad-inline: var(--space-5);
+  --btn-font: var(--text-md);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-block-size: 2.75rem;               /* ≥ 44px touch target */
+  padding: var(--btn-pad-block) var(--btn-pad-inline);
+  border: 2px solid var(--btn-bg);
+  border-radius: var(--radius-md);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: var(--btn-font);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  text-decoration: none;
+  transition: background-color var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard);
+}
+
+/* Variants */
+.btn--secondary {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-link);
+  --btn-bg-hover: var(--color-surface-alt);
+  border-color: var(--color-link);
+}
+.btn--accent {
+  --btn-bg: var(--color-accent);
+  --btn-fg: var(--color-on-accent);
+  --btn-bg-hover: var(--color-accent);
+}
+
+/* Size axis */
+.btn--sm { --btn-pad-block: var(--space-2); --btn-pad-inline: var(--space-4); --btn-font: var(--text-sm); }
+.btn--lg { --btn-pad-block: var(--space-4); --btn-pad-inline: var(--space-6); --btn-font: var(--text-lg); }
+
+/* States — read from the DOM */
+.btn:hover:not(:disabled) { background: var(--btn-bg-hover); }
+.btn--accent:hover:not(:disabled) { filter: brightness(0.94); }
+.btn[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--color-surface); outline: 2px solid var(--btn-fg); outline-offset: -6px; }
+.btn[aria-busy="true"] { opacity: 0.7; pointer-events: none; }
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--color-disabled-bg);
+  border-color: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+}
+
+/* ------------------------------ FIELD ----------------------------------- */
+/* Required markup: <div class="field"><label for=id>…</label>
+   <input id=id …><p class="field__hint" id=id-hint>…</p></div>          */
+.field {
+  --field-pad: var(--space-3);
+  --field-font: var(--text-md);
+  display: grid;
+  gap: var(--space-1);
+  margin-block-end: var(--space-4);
+}
+.field__label { font-weight: var(--weight-bold); }
+.field__hint  { margin: 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.field__control {
+  inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--field-pad);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--field-font);
+}
+
+/* Variant: filled */
+.field--filled .field__control {
+  background: var(--color-surface-alt);
+  border-color: var(--color-surface-alt);
+  border-block-end-color: var(--color-border);
+}
+/* Variant: inline (label beside control from the md breakpoint) */
+@media (min-width: 48rem) {
+  .field--inline { grid-template-columns: 12rem minmax(0, 1fr); align-items: center; column-gap: var(--space-4); }
+  .field--inline .field__hint { grid-column: 2; }
+}
+
+/* Size axis */
+.field--sm { --field-pad: var(--space-2); --field-font: var(--text-sm); }
+.field--lg { --field-pad: var(--space-4); --field-font: var(--text-lg); }
+
+/* States — from the DOM */
+.field__control:hover:not(:disabled) { border-color: var(--color-text-muted); }
+.field__control:focus-visible { outline-offset: 0; border-color: var(--color-focus); }
+.field__control:disabled {
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
+  border-color: var(--color-disabled-bg);
+}
+.field__control[aria-invalid="true"],
+.field__control:user-invalid { border-color: var(--color-danger); }
+.field__control:required + .field__hint::after { content: " (required)"; }
+.field__control:checked { accent-color: var(--color-action); }
+input.field__control[type="checkbox"],
+input.field__control[type="radio"] {
+  inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  padding: 0;
+}

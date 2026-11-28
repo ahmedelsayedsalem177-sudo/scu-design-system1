@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserve a room — SCU Student Housing</title>
+  <meta name="description" content="Reserve a dormitory room at Suez Canal University. We collect only what is needed.">
+  <link rel="stylesheet" href="system.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="site-header__brand" href="index.html">Suez Canal University · Student Services</a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Services</a></li>
+          <li><a href="housing.html">Rooms</a></li>
+          <li><a href="reserve.html" aria-current="page">Reserve a room</a></li>
+          <li><a href="docs.html">Design system docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="band">
+      <div class="container">
+        <h1>Reserve a room</h1>
+        <p class="band__lead">Five short questions about you and the room you want. Nothing else is collected.</p>
+
+        <div class="grid">
+          <form class="col-md-8 u-stack" action="#" method="post">
+            <fieldset>
+              <legend>About you</legend>
+              <div class="field field--inline">
+                <label class="field__label" for="name">Full name</label>
+                <input class="field__control" id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-hint">
+                <p class="field__hint" id="name-hint">As it appears on your university ID.</p>
+              </div>
+              <div class="field field--inline">
+                <label class="field__label" for="sid">Student number</label>
+                <input class="field__control" id="sid" name="student_number" type="text" inputmode="numeric" required aria-describedby="sid-hint">
+                <p class="field__hint" id="sid-hint">Used only to match your enrolment record.</p>
+              </div>
+              <div class="field field--inline">
+                <label class="field__label" for="email">University email</label>
+                <input class="field__control" id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-hint">
+                <p class="field__hint" id="email-hint">Your confirmation is sent here.</p>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Dormitory side</legend>
+              <div class="field field--inline">
+                <label class="field__label" for="dorm-m">Male students' dormitories</label>
+                <input class="field__control" id="dorm-m" name="dorm" type="radio" value="male" required>
+              </div>
+              <div class="field field--inline">
+                <label class="field__label" for="dorm-f">Female students' dormitories</label>
+                <input class="field__control" id="dorm-f" name="dorm" type="radio" value="female">
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Your room</legend>
+              <div class="field field--inline">
+                <label class="field__label" for="term">Semester</label>
+                <select class="field__control" id="term" name="semester" required>
+                  <option value="">Choose a semester</option>
+                  <option value="autumn">Autumn</option>
+                  <option value="spring">Spring</option>
+                  <option value="summer">Summer</option>
+                </select>
+              </div>
+              <div class="field field--inline">
+                <label class="field__label" for="movein">Move-in date</label>
+                <input class="field__control" id="movein" name="move_in" type="date" required>
+              </div>
+              <div class="field field--inline">
+                <label class="field__label" for="intl">Request luxury accommodation (international students)</label>
+                <input class="field__control" id="intl" name="international" type="checkbox" value="yes">
+              </div>
+              <div class="field field--inline">
+                <label class="field__label" for="access">I need an accessible ground-floor room</label>
+                <input class="field__control" id="access" name="accessible" type="checkbox" value="yes">
+              </div>
+              <div class="field field--inline">
+                <label class="field__label" for="app-id">Reservation ID</label>
+                <input class="field__control" id="app-id" name="reservation_id" type="text" value="Assigned by the office" disabled>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Confirm</legend>
+              <div class="field field--inline">
+                <label class="field__label" for="agree">The details above are correct</label>
+                <input class="field__control" id="agree" name="confirm" type="checkbox" value="yes" required>
+              </div>
+            </fieldset>
+
+            <p>
+              <button class="btn btn--lg" type="submit">Submit reservation</button>
+              <button class="btn btn--secondary btn--lg" type="reset">Clear form</button>
+            </p>
+          </form>
+
+          <aside class="surface surface__accent col-md-4" aria-labelledby="facts-h">
+            <h2 id="facts-h">Before you reserve</h2>
+            <ul>
+              <li>Male dorms: 240 rooms, capacity 1,600.</li>
+              <li>Female dorms: 257 rooms, capacity 1,700.</li>
+              <li>We do not ask for ID photos, phone numbers or medical details.</li>
+            </ul>
+            <p><a href="housing.html">Compare room types first</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Content summarised from the SCU Student Services page. Student design-system exercise, not an official SCU site.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* ==========================================================================
+   utilities.css — UTILITIES LAYER (maximum four, all from the spacing scale)
+   ========================================================================== */
+.u-mt-5 { margin-block-start: var(--space-5); }
+.u-mb-5 { margin-block-end: var(--space-5); }
+.u-p-4  { padding: var(--space-4); }
+.u-stack > * + * { margin-block-start: var(--space-4); }
